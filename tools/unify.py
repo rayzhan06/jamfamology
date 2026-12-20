@@ -1,4 +1,5 @@
 # 統一背景：unify.py 去背資料夾 輸出資料夾
+# jennings test push
 import sys,os
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image,ImageFilter,ImageChops
