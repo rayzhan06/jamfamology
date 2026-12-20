@@ -2,6 +2,13 @@
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>jamfamology 二手衣</title>
+<script>
+// Google Analytics 4：只在正式網址啟用，在自己電腦上測試不會計入
+window.dataLayer=[];function gtag(){dataLayer.push(arguments)}
+if(/^(www\.)?jamfamology\.com$/.test(location.hostname)){
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-ZGBQQL9TRS';document.head.append(s);
+gtag('js',new Date());gtag('config','G-ZGBQQL9TRS')}
+</script>
 <meta name="claude:search" content="A second-hand menswear shop catalogue in Traditional Chinese, with photos of each piece. Visitors filter by category and brand from a side menu, and by size, open an item to see front and back photos, and see price, size and condition, follow a link to each Carousell listing or ask by Instagram message. Clean, minimal look in espresso, caramel and oat tones, with real garments on a clothes rack. Also: thrift store lookbook, online boutique.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
@@ -182,15 +189,18 @@ $('nowB').textContent=st.b||'全部';
 put('sideC',['全部','上衣','襯衫','外套','褲子','配件'].map(c=>btn(c,c,base.filter(o=>c=='全部'||o.c==c).length,c==st.c)).join(''));
 put('sideB',btn('','全部品牌',inC.length,!st.b)+brands.map(b=>[b,inC.filter(o=>o.b==b).length]).filter(x=>x[1]||x[0]==st.b).map(([b,n])=>btn(b,b,n,b==st.b)).join(''));
 $('list').innerHTML=r.map(o=>`<button class="card${o.sold?' sold':''}" data-id="${o.id}"><div class="pic"><img src="img/${o.ph[0]}.jpg" alt="" loading="lazy" width="440" height="440">${o.sold?'<span class="tag">已售出</span>':''}</div><div class="brand">${o.b}</div><h3>${o.n}</h3><div class="meta">${[o.s,o.q].filter(Boolean).join('・')}</div>${price(o)}</button>`).join('')||'<p class="empty">沒有符合的商品，換個分類、品牌或尺寸看看。</p>'};
+// GA4 事件：view_item 看商品、click_carousell 到 Carousell 購買、click_ig 用 IG 詢問
+const track=(ev,o)=>gtag('event',ev,{product:o.id+' '+name(o),currency:'TWD',value:o.p||0,items:[{item_id:o.id,item_name:o.n,item_brand:o.b,item_category:o.c,price:o.p||0,quantity:1}]});
 const detail=id=>{const o=items.find(x=>x.id==id);if(!o)return;
 const row=[['編號',o.id],['品牌',o.b],['分類',o.c],['尺寸',o.s],['平量',o.m],['新舊',o.q],['說明',o.w],['含運價',o.t&&nt(o.t)+'（匯款後 7-11／全家店到店）']].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
-$('dlg').innerHTML=`<div class="two"><div><div class="pic"><img id="big" src="img/${o.ph[0]}.jpg" alt="${name(o)}"></div>${o.ph.length>1?`<div class="thumbs">${o.ph.map((p,i)=>`<button data-p="${p}" aria-pressed="${!i}" aria-label="照片 ${i+1}"><img src="img/${p}.jpg" alt=""></button>`).join('')}</div>`:''}</div><div class="info"><h2 id="dt">${o.n}</h2>${price(o)}<dl style="margin-top:14px">${row}</dl><div class="acts">${o.sold?'<b style="align-self:center">這件已售出</b>':`<a class="btn" href="https://tw.carousell.com/p/${encodeURIComponent(o.u)}/" target="_blank" rel="noopener">到 Carousell 購買</a><a class="btn alt" id="copy" href="https://www.instagram.com/jennings.chan.6/" target="_blank" rel="noopener">用 IG 詢問</a>`}<button class="btn alt" id="close">關閉</button></div><p id="said" role="status"></p><p class="note">售出後不退換。照片和實品可能有些色差。</p></div></div>`;
+$('dlg').innerHTML=`<div class="two"><div><div class="pic"><img id="big" src="img/${o.ph[0]}.jpg" alt="${name(o)}"></div>${o.ph.length>1?`<div class="thumbs">${o.ph.map((p,i)=>`<button data-p="${p}" aria-pressed="${!i}" aria-label="照片 ${i+1}"><img src="img/${p}.jpg" alt=""></button>`).join('')}</div>`:''}</div><div class="info"><h2 id="dt">${o.n}</h2>${price(o)}<dl style="margin-top:14px">${row}</dl><div class="acts">${o.sold?'<b style="align-self:center">這件已售出</b>':`<a class="btn" id="buy" href="https://tw.carousell.com/p/${encodeURIComponent(o.u)}/" target="_blank" rel="noopener">到 Carousell 購買</a><a class="btn alt" id="copy" href="https://www.instagram.com/jennings.chan.6/" target="_blank" rel="noopener">用 IG 詢問</a>`}<button class="btn alt" id="close">關閉</button></div><p id="said" role="status"></p><p class="note">售出後不退換。照片和實品可能有些色差。</p></div></div>`;
 $('close').onclick=()=>$('dlg').close();
 for(const b of $('dlg').querySelectorAll('[data-p]'))b.onclick=()=>{$('big').src=`img/${b.dataset.p}.jpg`;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x==b)};
-if(!o.sold)$('copy').onclick=()=>{const m=`你好，我想詢問「${name(o)}」（${o.s}，${nt(o.p)}），請問還在嗎？`;
+if(!o.sold)$('buy').onclick=()=>track('click_carousell',o);
+if(!o.sold)$('copy').onclick=()=>{track('click_ig',o);const m=`你好，我想詢問「${name(o)}」（${o.s}，${nt(o.p)}），請問還在嗎？`;
 const ok=()=>$('said').textContent='詢問訊息已複製，私訊 @jennings.chan.6 時貼上就可以了。',no=()=>$('said').textContent='私訊 @jennings.chan.6，可以這樣問：'+m;
 try{navigator.clipboard.writeText(m).then(ok,no)}catch{no()}};
-$('dlg').showModal()};
+$('dlg').showModal();track('view_item',o)};
 // 衣桿順序（照片編號＋正面圖高度比例）。第一件正掛，之後由淺到深。圖檔 img/fNN.webp 正面、img/sNN.webp 側掛，由 tools/rack.py 產生；已售出的自動拿下來
 const rail=[['26',1.055],['66',1.145],['43',1.076],['71',1.047],['20',1.126],['40',1.115],['98',1.048],['84',1.108],['59',1.031],['88',1.076],['17',1.05],['23',1.027],['46',1.074],['44',1.01],['50',1.06],['51',1.003],['01',1.021],['63',1.103],['09',1.037],['22',1.01],['07',1.01],['82',1.1],['24',1.026],['27',1.044],['97',1.116]]
 .map(([h,r])=>[h,items.find(o=>o.ph[0]==h),r]).filter(x=>x[1]&&!x[1].sold);
