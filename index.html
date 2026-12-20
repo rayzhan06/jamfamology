@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jamfamology 二手衣</title>
+<meta name="claude:search" content="A second-hand menswear shop catalogue in Traditional Chinese, with photos of each piece. Visitors filter by category and brand from a side menu, and by size, open an item to see front and back photos, and see price, size and condition, follow a link to each Carousell listing or ask by Instagram message. Clean, minimal look in espresso, caramel and oat tones, with real garments on a clothes rack. Also: thrift store lookbook, online boutique.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Baskerville:ital,wght@0,400;1,400&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1512);--ink:light-dark(#2a1c15,#f3ece6);--soft:light-dark(#75645a,#bcaca0);--wall:light-dark(#e6dfd8,#c9b8a9);--floor:light-dark(#cdb9a6,#a78f7c);--blue:light-dark(#3b2418,#e2bd98);--onblue:light-dark(#fff,#2a1c15);--line:light-dark(#ddd5ce,#45362e);--caramel:light-dark(#96592c,#dda36f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit}
+.in{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+button,select,.btn{font:inherit;min-height:44px;border-radius:6px;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:8px 20px;border:2px solid var(--blue);background:var(--blue);color:var(--onblue);font-weight:700;text-decoration:none}
+.btn.alt{background:none;color:var(--blue)}
+header{background:var(--wall)}
+nav{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding-block:12px}
+nav b{font-size:20px;font-weight:900;margin-right:auto}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:5px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 40px;padding-block:20px 30px}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.1;font-weight:900}
+.top p{margin-top:10px;font-size:17px;max-width:34em}
+svg{display:block;width:100%;height:auto}
+main{padding-block:38px 60px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;font-weight:900}
+.note{color:var(--soft);font-size:14px;margin-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-block:20px 26px}
+.set{display:flex;flex-wrap:wrap;gap:8px}
+.set button{padding:6px 15px;border:1.5px solid var(--line);background:none;color:var(--ink)}
+.set button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue);font-weight:700}
+select{padding:6px 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+input{width:20px;height:20px;accent-color:var(--blue)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(150px,21%)),1fr));gap:30px 18px;align-items:start}
+.card{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left}
+.pic{position:relative;padding:14px 12%;border-radius:6px;overflow:hidden;transition:padding .2s}
+.card:hover .pic{padding:8px 9%}
+.sold .pic svg{opacity:.38}
+.tag{position:absolute;left:10px;bottom:10px;padding:3px 11px;border-radius:4px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700}
+h3{font-size:16px;font-weight:500;line-height:1.4;margin-top:10px}
+.meta{font-size:14px;color:var(--soft)}
+.price{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+.sold .price{text-decoration:line-through;color:var(--soft);font-weight:500}
+.empty{grid-column:1/-1;padding:50px 0;text-align:center}
+.how{background:var(--blue);color:var(--onblue);padding-block:46px}
+.how ol{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px 36px}
+.how strong{display:block;font-size:20px;margin-bottom:4px}
+footer{background:var(--wall);padding-block:34px}
+footer .in{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+dialog{width:min(860px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#10122699}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.two .pic{border-radius:0;padding:24px 14%;display:grid;align-items:center}
+.two .pic svg{max-width:300px;margin:auto}
+.info{padding:26px}
+.info h2{font-size:26px}
+.info .price{font-size:30px;margin-block:6px 12px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0 0 20px}
+dt{color:var(--soft)}dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#said{min-height:26px;margin-top:10px;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:600px){.two .pic svg{max-width:180px}.info{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.pic,.card:hover .pic{padding:0}.pic img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}.card .pic img{transition:transform .25s}.card:hover .pic img{transform:scale(1.04)}.sold .pic img{opacity:.45}
+.brand{font-size:14px;color:var(--soft);min-height:22px;margin-top:10px}.brand+h3{margin-top:0}.ask{font-size:15px;font-weight:700;color:var(--blue)}
+label[hidden]{display:none}.two .pic{padding:0;display:block;align-self:start}
+.thumbs{display:flex;gap:8px;padding:10px}.thumbs button{width:64px;height:64px;padding:0;border:3px solid transparent;background:none;overflow:hidden}.thumbs button[aria-pressed=true]{border-color:var(--blue)}.thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+/* clean fit × 美拉德 */
+body{font-weight:400}button,select,.btn,.pic,dialog,.tag{border-radius:0}
+header,footer{color:#2a1c15}header .btn,footer .btn{background:#3b2418;border-color:#3b2418;color:#fff}
+nav b,footer b{font-weight:700}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-weight:500;font-size:clamp(32px,4.6vw,48px)}h2{font-weight:500;font-size:clamp(24px,2.8vw,32px)}
+.btn{font-weight:500;border-width:1px}
+main{padding-block:48px 80px}
+.tools{gap:10px 24px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.set{gap:0 20px}.set button{padding:6px 2px;border:0;border-bottom:2px solid transparent;color:var(--soft)}
+.set button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--caramel);font-weight:500}
+select{border:0;padding-inline:0;max-width:170px}#count{margin-left:auto;color:var(--soft);font-size:14px}
+#list{gap:44px 20px}.brand{margin-top:14px;font-size:13px}h3{font-weight:400}.price{font-size:17px;font-weight:500;margin-top:4px}
+.info .price{font-size:24px;color:var(--caramel)}
+.how{background:#3b2418;color:#f6eee7;padding-block:60px}.how strong{font-weight:500;color:#e6b98d}
+dialog::backdrop{background:#1d1512b3}
+nav b{font:400 17px/1.4 Inter,"Noto Sans TC",sans-serif;color:#6b5546}
+h1{font-family:Inter,"Helvetica Neue",sans-serif;font-weight:600;letter-spacing:-.02em}
+.top .sub{margin-top:20px;font-size:19px;font-weight:500;color:#4a372b}.top .say{margin-top:2px;font-size:16px;color:#6b5546}
+aside{display:none}
+@media(min-width:860px){.shop{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;align-items:start;margin-top:24px}
+aside{display:block;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow-y:auto;padding:4px}
+aside h3{font-size:14px;font-weight:500;color:var(--soft);margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line)}aside details{margin-top:28px}
+aside summary{display:flex;align-items:center;gap:8px;min-height:40px;border-bottom:1px solid var(--line);color:var(--soft);font-size:14px;font-weight:500;cursor:pointer;list-style:none;margin-bottom:6px}
+aside summary::-webkit-details-marker{display:none}aside summary:hover{color:var(--caramel)}#nowB{color:var(--caramel);margin-left:auto;text-align:right;line-height:1.3}
+aside summary::after{content:"";flex:none;width:7px;height:7px;margin:-4px 4px 0 0;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+aside button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:34px;padding:4px 0;border:0;background:none;color:var(--ink);font-size:15px;line-height:1.35;text-align:left;align-items:center}
+aside button span:last-child{color:var(--soft);font-size:13px}aside button:hover{color:var(--caramel)}
+aside button[aria-pressed=true]{color:var(--caramel);font-weight:500}aside button[aria-pressed=true] span:first-child{text-decoration:underline;text-underline-offset:5px}
+#cats,#brand{display:none}.tools{margin-top:0}#list{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+/* 選品店陳列 */
+header{position:relative;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--wall),#fff 14%),var(--wall) 75%)}
+header::before{content:"";position:absolute;top:-12%;right:4%;width:44%;height:100%;transform:skew(-24deg);background:linear-gradient(90deg,#fff 0 46%,transparent 46% 50%,#fff 50% 100%);opacity:.2;filter:blur(7px);pointer-events:none}
+header>*{position:relative}
+header>.in{padding-inline:max(4vw,max(5px,1.3vw) + 25px)}
+h1{font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-weight:400;font-size:clamp(36px,4.6vw,56px);line-height:1.18;letter-spacing:-.02em}h1 em{display:block}
+.top{padding-block:22px 34px}.go{margin-top:24px}
+header .btn.alt{background:none;color:#3b2418}
+nav b{font-weight:600;font-size:17px;letter-spacing:.2em;color:#3b2418}
+.sold-n{display:grid;gap:4px;color:#6b5546;font-size:15px;padding-bottom:2px}
+.sold-n strong{font:400 clamp(38px,4.4vw,54px)/1.15 "Libre Baskerville",Baskerville,Georgia,serif;letter-spacing:-.02em;color:#2a1c15}
+@media(max-width:600px){nav{gap:4px 16px}nav b{font-size:15px;letter-spacing:.14em}.sold-n{grid-template-columns:auto 1fr;gap:0 12px;align-items:center}.sold-n strong{grid-row:1/3}.sold-n span{align-self:end}.sold-n span:last-child{align-self:start}}
+/* 服飾店衣桿：第一件正掛，其餘側掛，由淺到深。.p 是鉤子和衣架頂點相接的那一點，圖和鉤子都以它定位 */
+.rack{--h:clamp(230px,21vw,340px);--y:42px;position:relative;height:calc(var(--h)*1.27 + var(--y));--e:max(5px,1.3vw,50% - 800px)}
+.rack::after{content:"";position:absolute;inset:auto 0 0;height:9%;background:linear-gradient(180deg,color-mix(in srgb,var(--floor),transparent 42%),color-mix(in srgb,var(--floor),transparent 22%));border-top:1px solid color-mix(in srgb,var(--floor),#6b4a31 14%)}
+.bar{position:absolute;z-index:1;left:var(--e);right:var(--e);top:-900px;height:922px;border-radius:0 0 9px 9px;pointer-events:none;--m:#7a5a30,#e8cf9c 32%,#b08d55 58%,#6b4c28;background:linear-gradient(90deg,var(--m)) 0 0/7px 100% no-repeat,linear-gradient(90deg,var(--m)) 100% 0/7px 100% no-repeat,linear-gradient(180deg,var(--m)) 0 100%/100% 7px no-repeat;filter:drop-shadow(5px 8px 5px #3b241833)}
+.hang{position:absolute;z-index:2;inset:0 var(--e);display:flex;padding:0 22px 0 14px}
+.hang button{position:relative;flex:1 0 34px;height:calc(var(--h)*1.15 + var(--y));padding:0;border:0;background:none;z-index:calc(40 - var(--n))}
+.hang button:first-child{flex:none;width:calc(var(--h)*.96);margin-right:calc(var(--h)*.1)}
+.p{position:absolute;top:var(--y);right:calc(var(--h)*.17);width:0;height:0;pointer-events:none;transition:transform .28s ease-out}
+.hang button:first-child .p{right:50%}
+.p svg{position:absolute;left:-12px;bottom:-9px;width:24px;height:42px;overflow:visible}
+.p img{display:block;max-width:none;width:auto}
+.s{position:absolute;left:0;top:0;height:calc(var(--h)*1.048*var(--k));translate:-44% 0;filter:drop-shadow(4px 3px 4px #2a1c1555);transition:opacity .16s}
+.f{position:absolute;left:0;top:0;width:max-content;translate:-50% 0;opacity:0;transform:scaleX(.4);transition:opacity .16s,transform .28s ease-out}
+.f img{height:calc(var(--h)*var(--k)*var(--r));filter:drop-shadow(7px 6px 8px #2a1c1559)}
+.hang button:first-child .f,.hang button:hover .f,.hang button:focus-visible .f{opacity:1;transform:none}
+.hang button:hover,.hang button:focus-visible{z-index:50}
+.hang button:hover .p,.hang button:focus-visible .p{transform:translateX(calc(var(--h)*var(--x)))}
+.hang button:hover .s,.hang button:focus-visible .s{opacity:0}
+.hang button:focus-visible{outline:0}.hang button:focus-visible .tip{outline:3px solid #3b2418;outline-offset:2px}
+.hang button:first-child .f{transform-origin:50% -20px}
+.hang button:first-child:hover .f,.hang button:first-child:focus-visible .f{animation:sway .9s ease-in-out}
+@keyframes sway{25%{transform:rotate(-1.8deg)}55%{transform:rotate(1.2deg)}80%{transform:rotate(-.5deg)}}
+@media(prefers-reduced-motion:reduce){.hang .f{animation:none!important}}
+@media(max-width:389px){nav{gap:4px 12px}nav b{font-size:14px;letter-spacing:.08em}header .top p.sub{font-size:17px}.sold-n span{font-size:14px}.sold-n{gap:0 10px}}
+.tip{position:absolute;left:50%;top:56%;translate:-50% 0;padding:7px 13px;background:#fffdfaf2;color:#2a1c15;font-size:14px;line-height:1.4;white-space:nowrap;opacity:0;transition:opacity .2s}
+.tip b{display:block;font-weight:500;font-size:13px;color:#75645a}
+.hang button:hover .tip,.hang button:focus-visible .tip{opacity:1}
+@media(max-width:1020px){.hang{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.hang::-webkit-scrollbar{display:none}}
+</style></head><body>
+<header>
+<nav class="in"><b>JAMFAMOLOGY</b><a href="#shop">逛商品</a><a href="#how">怎麼買</a><a href="https://www.instagram.com/jennings.chan.6/" target="_blank" rel="noopener">IG</a></nav>
+<div class="in top"><div><h1 lang="en">A Curated <em>Wardrobe.</em></h1><p class="sub">個人衣櫃・日系與歐美選品・二手服飾</p><p class="say">精心挑選，也曾認真穿著。讓每一件衣服找到下一位主人。</p><div class="acts go"><a class="btn" href="#shop">探索在架商品</a><a class="btn alt" href="https://tw.carousell.com/u/jamfamology/" target="_blank" rel="noopener">Carousell 賣場</a></div></div><div class="sold-n"><span lang="en">Pre-owned, personally selected.</span><strong>400+</strong><span>件衣物已找到新的主人。</span></div></div>
+<div class="rack"><div class="bar"></div><div class="hang" id="hang"></div></div>
+</header>
+<main class="in" id="shop">
+<h2>現在架上</h2>
+<div class="shop"><aside aria-label="商品選單"><h3>種類</h3><div id="sideC"></div><details id="brands"><summary>品牌<span id="nowB"></span></summary><div id="sideB"></div></details></aside><div><div class="tools"><div class="set" id="cats" role="group" aria-label="分類"></div><select id="brand" aria-label="品牌"></select><select id="size" aria-label="尺寸"></select><select id="sort" aria-label="排序"><option value="">預設排序</option><option value="low">價格低到高</option><option value="high">價格高到低</option></select>
+<label><input type="checkbox" id="hide">隱藏已售出</label><span id="count" role="status"></span></div>
+<div id="list"></div></div></div>
+</main>
+<section class="how" id="how"><div class="in"><h2>怎麼買</h2><ol>
+<li><strong>挑一件，看清楚</strong>商品頁有正反面照片、尺寸、新舊程度，有污漬或修改也會寫明。</li>
+<li><strong>Carousell 或 IG 都行</strong>每件都有連結直達賣場頁面，可用 7-Eleven 取貨付款或郵寄。也可以私訊 IG @jennings.chan.6 詢問。</li>
+<li><strong>下單前請留意</strong>售出後不退換，照片和實品可能有些色差。介意的話，歡迎先詢問。</li></ol></div></section>
+<footer><div class="in"><div><b>jamfamology</b><br>有喜歡的，歡迎私訊 IG @jennings.chan.6。</div><div class="acts"><a class="btn" href="https://www.instagram.com/jennings.chan.6/" target="_blank" rel="noopener">IG 私訊</a><a class="btn" href="https://tw.carousell.com/u/jamfamology/" target="_blank" rel="noopener">Carousell 賣場</a></div></div></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>
+{
+// 商品資料：一行一件。p 價格、t 含運價、s 尺寸、q 新舊、w 補充說明、m 平量、u Carousell 網址、sold:1 已售出；沒填的不會顯示
+const items=[
+{id:'J02',n:"戶外風防水外套 可收納",b:"Polo Ralph Lauren",c:'外套',s:"M",p:2930,t:2990,q:"9 成新",w:"穿不到 3 次",u:"polo-ralph-lauren-戶外風-防水外套-可收納-m-1421991939",ph:["59", "90"]},
+{id:'J34',n:"2 Pleats Tapered Twill",b:"BEAMS PLUS",c:'褲子',s:"L",p:2430,t:2490,q:"9 成新",w:"",u:"beams-plus-2-pleats-tapered-twill-百名品-l-1475578011",ph:["19", "18"]},
+{id:'J32',n:"純羊毛毛衣",b:"Inherit Journal Standard",c:'上衣',s:"L",p:930,t:990,q:"9 成新",w:"",u:"inherit-journal-standard-純羊毛-毛衣l-1362036923",ph:["40", "41"]},
+{id:'J18',n:"灰色寬鬆斜紋襯衫",b:"COS",c:'襯衫',s:"M",p:930,t:990,q:"全新",w:"",u:"cos-灰色-寬鬆斜紋襯衫-m-1475587569",ph:["23", "72"]},
+{id:'J21',n:"直筒鵝黃色卡其褲",b:"AMI Paris",c:'褲子',s:"L",p:2930,t:2990,q:"9 成新",w:"約 W32–W34 適合穿，原價 9980，吊牌留著",u:"ami-paris-直筒-鵝黃色-卡其褲-l-1362033490",ph:["45", "42"]},
+{id:'J17',n:"三醋酸纖維垂墜感短袖襯衫",b:"BEAUTY&YOUTH UNITED ARROWS",c:'襯衫',s:"M",p:1230,t:1290,q:"9 成新",w:"",u:"united-arrow-beauty-youth-三醋酸纖維-垂墜感-短袖襯衫-m-1475581517",ph:["71", "58"]},
+{id:'J07',n:"海軍藍白條紋半拉鍊針織衫",b:"COS",c:'上衣',s:"M",p:1930,t:1990,q:"9.5 成新",w:"",u:"cos-海軍藍白條紋半拉鍊針織衫-m-1479976003",ph:["27", "25"]},
+{id:'J06',n:"軍裝格紋抗撕裂寬版罩衫",b:"Universal Overall",c:'外套',s:"L",p:1930,t:1990,q:"9 成新",w:"",u:"universal-overall-軍裝格紋-抗撕裂寬版罩衫-l-1362036261",ph:["88", "61"]},
+{id:'J31',n:"再生棉寬鬆大學 T 奶油色",b:"Snow Peak",c:'上衣',s:"M",p:1230,t:1290,q:"8 成新",w:"下擺有點污漬，請自行清理",u:"snowpeak-再生棉-寬鬆大學t-奶油色-m-1477314664",ph:["20", "30"]},
+{id:'J35',n:"Straight Fit 老錢風卡其褲",b:"Polo Ralph Lauren",c:'褲子',s:"W32L32",p:930,t:990,q:"9 成新",w:"由 W32L34 改到 W32L32",u:"polo-ralph-lauren-straight-fit-老錢風-卡其褲-w32l32-1421992655",ph:["86", "96"]},
+{id:'J25',n:"海軍藍半拉鏈衛衣",b:"Abercrombie & Fitch",c:'上衣',s:"M",p:930,t:990,q:"9 成新",w:"",u:"a-f-海軍藍-半拉鏈衛衣-m-1475585796",ph:["07", "15"]},
+{id:'J19',n:"淺灰半拉鏈套頭衫",b:"COS",c:'上衣',s:"M",p:1430,t:1490,q:"9 成新",w:"有 3 處一點污漬，請購買後自行處理",u:"cos-淺灰-半拉鏈-套頭衫-m-1475584341",ph:["01", "39"]},
+{id:'J01',n:"川久保玲經典 Logo 帽 T",b:"COMME des GARÇONS PLAY",c:'上衣',s:"M",p:5930,t:5990,q:"9.9 成新",w:"只穿過一次，台灣原價 8000",u:"comme-des-garçons-play-川久保玲-經典-logo-帽t-m-1313149772",ph:["82", "68"]},
+{id:'J03',n:"22AW Track Pants 窄管 紫紅",b:"Needles",c:'褲子',s:"L",p:3530,t:3590,q:"9.5 成新",w:"少穿",u:"needles-22aw-track-pants-窄管-紫紅-l-1330937297",ph:["83", "34"]},
+{id:'J04',n:"26SS 條紋短袖 T",b:"HUMAN MADE",c:'上衣',s:"XXL",p:2430,t:2490,q:"9 成新",w:"版型偏小",u:"human-made-26ss-條紋-短袖t-xxl-熱賣款-1475590975",ph:["22", "93"]},
+{id:'J05',n:"幹部外套 藍格紋",b:"Fred Perry",c:'外套',s:"L",p:2430,t:2490,q:"9 成新",w:"專櫃購入",u:"fred-perry-幹部外套-藍格紋-l-1421990031",ph:["26", "60"]},
+{id:'J08',n:"牛仔色經典老帽",b:"AMI Paris",c:'配件',s:"Free",p:3440,t:3500,q:"9 成新",w:"",u:"ami-paris-牛仔色-經典老帽-1472706987",ph:["36", "37", "33"]},
+{id:'J09',n:"黑色短 T",b:"Tommy Jeans",c:'上衣',s:"M",p:730,t:790,q:"9.5 成新",w:"穿不到三次",u:"tommy-jeans-黑色短t-m-1362983232",ph:["97", "62"]},
+{id:'J10',n:"淺灰色帽 T",b:"Carhartt WIP",c:'上衣',s:"M",p:930,t:990,q:"8 成新",w:"有幾處污漬，請自行處理",u:"carhartt-wip-淺灰色-帽t-m-1477314883",ph:["50", "55"]},
+{id:'J11',n:"日版 Reverse Weave 11.5 oz 鈕釦開襟衫",b:"Champion",c:'外套',s:"M",p:1430,t:1490,q:"9 成新",w:"",u:"champion-日版-reverse-weave-11-5-oz-鈕釦開襟衫-m-1344816889",ph:["63", "48"]},
+{id:'J12',n:"薄荷綠條紋寬鬆襯衫",b:"BEAMS",c:'襯衫',s:"M",p:1230,t:1290,q:"9 成新",w:"",u:"beams-薄荷綠-條紋寬鬆襯衫-m-1475582281",ph:["44", "47"]},
+{id:'J14',n:"經典紅心 Logo T",b:"AMI Paris",c:'上衣',s:"L",p:2440,t:2500,q:"全新",w:"含吊牌",u:"ami-paris-經典-紅心-logo-t-全新-l-1327519624",ph:["66", "49"]},
+{id:'J15',n:"Japan High Neck TOO HEAVY 厚磅水洗短 T",b:"Nautica",c:'上衣',s:"L",p:1630,q:"9.5 成新",w:"穿不到三次",u:"nautica-japan-high-neck-too-heavy-厚磅-水洗-短t-l-1367055744",ph:["84", "87"]},
+{id:'J16',n:"紅藍白格紋襯衫",b:"Polo Ralph Lauren",c:'襯衫',s:"L",p:930,t:990,q:"9 成新",w:"",u:"polo-ralph-lauren-紅藍白格紋襯衫-l-1475592795",ph:["24", "64"]},
+{id:'J20',n:"淺灰極簡風圓領寬鬆衛衣",b:"COS",c:'上衣',s:"M",p:730,t:790,q:"8 成新",w:"領口螺紋有點開始鬆掉",u:"cos-淺灰-極簡風-圓領寬鬆衛衣-m-1475583403",ph:["51", "56"]},
+{id:'J22',n:"Chino Custom Slim Fit 軍綠",b:"Lacoste",c:'褲子',s:"W34",p:1440,t:1490,q:"9 成新",w:"",u:"lacoste-chino-custom-slim-fit-w34-軍綠-1475578568",ph:["85", "89"]},
+{id:'J24',n:"自然探索系列法蘭絨格紋襯衫",b:"Roots",c:'襯衫',s:"M",p:930,t:990,q:"9.5 成新",w:"只穿不到 3 次，原價 2450",u:"roots-自然探索系列-法蘭絨格紋襯衫-m-1344817777",ph:["98", "21"]},
+{id:'J26',n:"老錢風半拉鍊上衣",b:"Urban Research",c:'上衣',s:"M",p:730,t:790,q:"9 成新",w:"穿不到三次",u:"urban-research-老錢風-半拉鍊上衣-m-1316891426",ph:["43", "76"]},
+{id:'J27',n:"12G 畦邊編織 Polo 衫",b:"BEAMS",c:'上衣',s:"M",p:930,t:990,q:"8 成新",w:"",u:"beams-12g-畦邊編織-polo衫-m-1475590228",ph:["17", "08"]},
+{id:'J28',n:"Item 亞麻萊卡短袖針織襯衫",b:"Urban Research",c:'襯衫',s:"M",p:630,t:690,q:"9 成新",w:"",u:"urban-research-item-亞麻-萊卡短袖針織襯衫-m-1421991203",ph:["46", "54"]},
+{id:'J29',n:"淺藍直條紋短袖襯衫",b:"Uniqlo C",c:'襯衫',s:"L",p:530,t:590,q:"9 成新",w:"",u:"uniqlo-c-淺藍直條紋-短袖襯衫-l-1475590558",ph:["09", "16"]},
+{id:'J33',n:"Whitman 略寬鬆版型打褶卡其褲",b:"Polo Ralph Lauren",c:'褲子',s:"W32L30",p:2430,t:2490,q:"9 成新",w:"",u:"polo-ralph-lauren-whitman-略寬鬆版型打褶卡其褲-w32l30-1475576964",ph:["67", "65"]},
+{id:'J36',n:"鋪毛布徽章 大 Logo",b:"Champion",c:'配件',s:"Free",p:150,t:160,q:"全新",w:"長 12.5 cm、寬 8.7 cm",u:"champion-鋪毛布徽章-全新-大logo-1039207654",ph:["57", "28"]},
+{id:'J37',n:"手環 海洋配色",b:"Hollister",c:'配件',s:"20.5 cm",p:230,t:290,q:"9.5 成新",w:"",u:"holister-20-5cm-手環-海洋配色-1158483098",ph:["94", "95"]}
+];
+const $=i=>document.getElementById(i),nt=n=>'NT$'+n.toLocaleString('en-US');
+const price=o=>o.p?`<div class="price">${nt(o.p)}</div>`:'<div class="ask">價格請詢問</div>';
+const name=o=>(o.b?o.b+' ':'')+o.n;
+const brands=[...new Set(items.map(o=>o.b).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+$('brand').innerHTML='<option value="">全部品牌</option>'+brands.map(b=>`<option>${b.replace('&','&amp;')}</option>`).join('');
+$('cats').innerHTML=['全部','上衣','襯衫','外套','褲子','配件'].map(x=>`<button data-v="${x}">${x}</button>`).join('');
+if(!items.some(o=>o.sold))$('hide').parentElement.hidden=true;
+const order=['M','L','XXL'],sizes=[...new Set(items.map(o=>o.s).filter(Boolean))].sort((a,b)=>(order.indexOf(a)+1||9)-(order.indexOf(b)+1||9)||a.localeCompare(b));
+$('size').innerHTML='<option value="">全部尺寸</option>'+sizes.map(s=>`<option>${s}</option>`).join('');
+let st={c:'全部',b:'',s:'',sort:'',hide:false};
+const show=()=>{const r=items.filter(o=>(st.c=='全部'||o.c==st.c)&&(!st.b||o.b==st.b)&&(!st.s||o.s==st.s)&&!(st.hide&&o.sold));
+for(const b of $('cats').children)b.setAttribute('aria-pressed',b.dataset.v==st.c);
+if(st.sort)r.sort((a,b)=>st.sort=='low'?a.p-b.p:b.p-a.p);
+$('brand').value=st.b;$('size').value=st.s;$('sort').value=st.sort;$('hide').checked=st.hide;$('count').textContent=r.length+' 件';
+const esc=x=>x.replace(/&/g,'&amp;'),base=items.filter(o=>(!st.s||o.s==st.s)&&!(st.hide&&o.sold)),inC=base.filter(o=>st.c=='全部'||o.c==st.c);
+const btn=(v,l,n,on)=>`<button data-v="${esc(v)}" aria-pressed="${on}"><span>${esc(l)}</span><span>${n}</span></button>`;
+const put=(id,h)=>{const f=$(id).contains(document.activeElement)&&document.activeElement.dataset.v;$(id).innerHTML=h;if(f!==false&&f!=null)[...$(id).children].find(b=>b.dataset.v==f)?.focus({preventScroll:true})};
+$('nowB').textContent=st.b||'全部';
+put('sideC',['全部','上衣','襯衫','外套','褲子','配件'].map(c=>btn(c,c,base.filter(o=>c=='全部'||o.c==c).length,c==st.c)).join(''));
+put('sideB',btn('','全部品牌',inC.length,!st.b)+brands.map(b=>[b,inC.filter(o=>o.b==b).length]).filter(x=>x[1]||x[0]==st.b).map(([b,n])=>btn(b,b,n,b==st.b)).join(''));
+$('list').innerHTML=r.map(o=>`<button class="card${o.sold?' sold':''}" data-id="${o.id}"><div class="pic"><img src="img/${o.ph[0]}.jpg" alt="" loading="lazy" width="440" height="440">${o.sold?'<span class="tag">已售出</span>':''}</div><div class="brand">${o.b}</div><h3>${o.n}</h3><div class="meta">${[o.s,o.q].filter(Boolean).join('・')}</div>${price(o)}</button>`).join('')||'<p class="empty">沒有符合的商品，換個分類、品牌或尺寸看看。</p>'};
+const detail=id=>{const o=items.find(x=>x.id==id);if(!o)return;
+const row=[['編號',o.id],['品牌',o.b],['分類',o.c],['尺寸',o.s],['平量',o.m],['新舊',o.q],['說明',o.w],['含運價',o.t&&nt(o.t)+'（匯款後 7-11／全家店到店）']].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');
+$('dlg').innerHTML=`<div class="two"><div><div class="pic"><img id="big" src="img/${o.ph[0]}.jpg" alt="${name(o)}"></div>${o.ph.length>1?`<div class="thumbs">${o.ph.map((p,i)=>`<button data-p="${p}" aria-pressed="${!i}" aria-label="照片 ${i+1}"><img src="img/${p}.jpg" alt=""></button>`).join('')}</div>`:''}</div><div class="info"><h2 id="dt">${o.n}</h2>${price(o)}<dl style="margin-top:14px">${row}</dl><div class="acts">${o.sold?'<b style="align-self:center">這件已售出</b>':`<a class="btn" href="https://tw.carousell.com/p/${encodeURIComponent(o.u)}/" target="_blank" rel="noopener">到 Carousell 購買</a><a class="btn alt" id="copy" href="https://www.instagram.com/jennings.chan.6/" target="_blank" rel="noopener">用 IG 詢問</a>`}<button class="btn alt" id="close">關閉</button></div><p id="said" role="status"></p><p class="note">售出後不退換。照片和實品可能有些色差。</p></div></div>`;
+$('close').onclick=()=>$('dlg').close();
+for(const b of $('dlg').querySelectorAll('[data-p]'))b.onclick=()=>{$('big').src=`img/${b.dataset.p}.jpg`;for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x==b)};
+if(!o.sold)$('copy').onclick=()=>{const m=`你好，我想詢問「${name(o)}」（${o.s}，${nt(o.p)}），請問還在嗎？`;
+const ok=()=>$('said').textContent='詢問訊息已複製，私訊 @jennings.chan.6 時貼上就可以了。',no=()=>$('said').textContent='私訊 @jennings.chan.6，可以這樣問：'+m;
+try{navigator.clipboard.writeText(m).then(ok,no)}catch{no()}};
+$('dlg').showModal()};
+// 衣桿順序（照片編號＋正面圖高度比例）。第一件正掛，之後由淺到深。圖檔 img/fNN.webp 正面、img/sNN.webp 側掛，由 tools/rack.py 產生；已售出的自動拿下來
+const rail=[['26',1.055],['66',1.145],['43',1.076],['71',1.047],['20',1.126],['40',1.115],['98',1.048],['84',1.108],['59',1.031],['88',1.076],['17',1.05],['23',1.027],['46',1.074],['44',1.01],['50',1.06],['51',1.003],['01',1.021],['63',1.103],['09',1.037],['22',1.01],['07',1.01],['82',1.1],['24',1.026],['27',1.044],['97',1.116]]
+.map(([h,r])=>[h,items.find(o=>o.ph[0]==h),r]).filter(x=>x[1]&&!x[1].sold);
+const hook='<svg viewBox="0 0 24 42" aria-hidden="true"><path d="M4 18V15A8 8 0 1 1 18 20.3Q12 24.5 12 30V42" fill="none" stroke="#8a6a3c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('hang').innerHTML=rail.map(([h,o,r],n)=>`<button data-id="${o.id}" style="--n:${n};--r:${r};--k:${(/短|Logo T|Polo/.test(o.n)?.92:o.c=='外套'?1:.96)-n*7%3*.012};--x:${n>rail.length-5?-(n-rail.length+5)*.085:0}" aria-label="${name(o)}，${nt(o.p)}"><span class="p">${hook}${n?`<img class="s" src="img/s${h}.webp" alt="">`:''}<span class="f"><img ${n?'data-src':'src'}="img/f${h}.webp" alt=""><span class="tip"><b>${o.b.replace('&','&amp;')}</b>${nt(o.p)}</span></span></span></button>`).join('');
+const fronts=()=>{for(const i of $('hang').querySelectorAll('[data-src]')){i.src=i.dataset.src;i.removeAttribute('data-src')}};
+for(const ev of ['pointerover','focusin'])document.querySelector('header').addEventListener(ev,fronts,{once:true});
+for(const id of ['hang','list'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)detail(b.dataset.id)});
+const pickC=e=>{const b=e.target.closest('button');if(!b)return;st.c=b.dataset.v;
+if(st.b&&!items.some(o=>o.b==st.b&&(st.c=='全部'||o.c==st.c)))st.b='';show()};
+$('cats').addEventListener('click',pickC);$('sideC').addEventListener('click',pickC);
+$('brands').addEventListener('toggle',()=>{st.open=$('brands').open});
+$('sideB').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.b=b.dataset.v;show()}});
+for(const [id,k] of [['brand','b'],['size','s'],['sort','sort']])$(id).onchange=e=>{st[k]=e.target.value;show()};$('hide').onchange=e=>{st.hide=e.target.checked;show()};
+$('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',items.map(o=>({編號:o.id,品名:o.n,品牌:o.b,分類:o.c,價格:o.p?nt(o.p):'請詢問',尺寸:o.s||'請詢問',新舊:o.q,說明:o.w,連結:'https://tw.carousell.com/p/'+o.u+'/',狀態:o.sold?'已售出':'販售中'}))));
+const hot=window.claude?.hot,start=d=>{if(d&&'b' in d)st={...st,...d};$('brands').open=!!st.open;show()};
+hot?.snapshot?.(()=>st);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
