@@ -155,45 +155,12 @@ nav b{font-weight:600;font-size:17px;letter-spacing:.2em;color:#3b2418}
 <li><strong>下單前請留意</strong>售出後不退換，照片和實品可能有些色差。介意的話，歡迎先詢問。</li></ol></div></section>
 <footer><div class="in"><div><b>jamfamology</b><br>有喜歡的，歡迎私訊 IG @jennings.chan.6。</div><div class="acts"><a class="btn" href="https://www.instagram.com/jennings.chan.6/" target="_blank" rel="noopener">IG 私訊</a><a class="btn" href="https://tw.carousell.com/u/jamfamology/" target="_blank" rel="noopener">Carousell 賣場</a></div></div></footer>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
-<script>
+<script type="module">
 {
-// 商品資料：一行一件。p 價格、t 含運價、s 尺寸、q 新舊、w 補充說明、m 平量、u Carousell 網址、sold:1 已售出；沒填的不會顯示
-const items=[
-{id:'J02',n:"戶外風防水外套 可收納",b:"Polo Ralph Lauren",c:'外套',s:"M",p:2930,t:2990,q:"9 成新",w:"穿不到 3 次",u:"polo-ralph-lauren-戶外風-防水外套-可收納-m-1421991939",ph:["59", "90"]},
-{id:'J34',n:"2 Pleats Tapered Twill",b:"BEAMS PLUS",c:'褲子',s:"L",p:2430,t:2490,q:"9 成新",w:"",u:"beams-plus-2-pleats-tapered-twill-百名品-l-1475578011",ph:["19", "18"]},
-{id:'J32',n:"純羊毛毛衣",b:"Inherit Journal Standard",c:'上衣',s:"L",p:930,t:990,q:"9 成新",w:"",u:"inherit-journal-standard-純羊毛-毛衣l-1362036923",ph:["40", "41"]},
-{id:'J18',n:"灰色寬鬆斜紋襯衫",b:"COS",c:'襯衫',s:"M",p:930,t:990,q:"全新",w:"",u:"cos-灰色-寬鬆斜紋襯衫-m-1475587569",ph:["23", "72"]},
-{id:'J21',n:"直筒鵝黃色卡其褲",b:"AMI Paris",c:'褲子',s:"L",p:2930,t:2990,q:"9 成新",w:"約 W32–W34 適合穿，原價 9980，吊牌留著",u:"ami-paris-直筒-鵝黃色-卡其褲-l-1362033490",ph:["45", "42"]},
-{id:'J17',n:"三醋酸纖維垂墜感短袖襯衫",b:"BEAUTY&YOUTH UNITED ARROWS",c:'襯衫',s:"M",p:1230,t:1290,q:"9 成新",w:"",u:"united-arrow-beauty-youth-三醋酸纖維-垂墜感-短袖襯衫-m-1475581517",ph:["71", "58"]},
-{id:'J07',n:"海軍藍白條紋半拉鍊針織衫",b:"COS",c:'上衣',s:"M",p:1930,t:1990,q:"9.5 成新",w:"",u:"cos-海軍藍白條紋半拉鍊針織衫-m-1479976003",ph:["27", "25"]},
-{id:'J06',n:"軍裝格紋抗撕裂寬版罩衫",b:"Universal Overall",c:'外套',s:"L",p:1930,t:1990,q:"9 成新",w:"",u:"universal-overall-軍裝格紋-抗撕裂寬版罩衫-l-1362036261",ph:["88", "61"]},
-{id:'J31',n:"再生棉寬鬆大學 T 奶油色",b:"Snow Peak",c:'上衣',s:"M",p:1230,t:1290,q:"8 成新",w:"下擺有點污漬，請自行清理",u:"snowpeak-再生棉-寬鬆大學t-奶油色-m-1477314664",ph:["20", "30"]},
-{id:'J35',n:"Straight Fit 老錢風卡其褲",b:"Polo Ralph Lauren",c:'褲子',s:"W32L32",p:930,t:990,q:"9 成新",w:"由 W32L34 改到 W32L32",u:"polo-ralph-lauren-straight-fit-老錢風-卡其褲-w32l32-1421992655",ph:["86", "96"]},
-{id:'J25',n:"海軍藍半拉鏈衛衣",b:"Abercrombie & Fitch",c:'上衣',s:"M",p:930,t:990,q:"9 成新",w:"",u:"a-f-海軍藍-半拉鏈衛衣-m-1475585796",ph:["07", "15"]},
-{id:'J19',n:"淺灰半拉鏈套頭衫",b:"COS",c:'上衣',s:"M",p:1430,t:1490,q:"9 成新",w:"有 3 處一點污漬，請購買後自行處理",u:"cos-淺灰-半拉鏈-套頭衫-m-1475584341",ph:["01", "39"]},
-{id:'J01',n:"川久保玲經典 Logo 帽 T",b:"COMME des GARÇONS PLAY",c:'上衣',s:"M",p:5930,t:5990,q:"9.9 成新",w:"只穿過一次，台灣原價 8000",u:"comme-des-garçons-play-川久保玲-經典-logo-帽t-m-1313149772",ph:["82", "68"]},
-{id:'J03',n:"22AW Track Pants 窄管 紫紅",b:"Needles",c:'褲子',s:"L",p:3530,t:3590,q:"9.5 成新",w:"少穿",u:"needles-22aw-track-pants-窄管-紫紅-l-1330937297",ph:["83", "34"]},
-{id:'J04',n:"26SS 條紋短袖 T",b:"HUMAN MADE",c:'上衣',s:"XXL",p:2430,t:2490,q:"9 成新",w:"版型偏小",u:"human-made-26ss-條紋-短袖t-xxl-熱賣款-1475590975",ph:["22", "93"]},
-{id:'J05',n:"幹部外套 藍格紋",b:"Fred Perry",c:'外套',s:"L",p:2430,t:2490,q:"9 成新",w:"專櫃購入",u:"fred-perry-幹部外套-藍格紋-l-1421990031",ph:["26", "60"]},
-{id:'J08',n:"牛仔色經典老帽",b:"AMI Paris",c:'配件',s:"Free",p:3440,t:3500,q:"9 成新",w:"",u:"ami-paris-牛仔色-經典老帽-1472706987",ph:["36", "37", "33"]},
-{id:'J09',n:"黑色短 T",b:"Tommy Jeans",c:'上衣',s:"M",p:730,t:790,q:"9.5 成新",w:"穿不到三次",u:"tommy-jeans-黑色短t-m-1362983232",ph:["97", "62"]},
-{id:'J10',n:"淺灰色帽 T",b:"Carhartt WIP",c:'上衣',s:"M",p:930,t:990,q:"8 成新",w:"有幾處污漬，請自行處理",u:"carhartt-wip-淺灰色-帽t-m-1477314883",ph:["50", "55"]},
-{id:'J11',n:"日版 Reverse Weave 11.5 oz 鈕釦開襟衫",b:"Champion",c:'外套',s:"M",p:1430,t:1490,q:"9 成新",w:"",u:"champion-日版-reverse-weave-11-5-oz-鈕釦開襟衫-m-1344816889",ph:["63", "48"]},
-{id:'J12',n:"薄荷綠條紋寬鬆襯衫",b:"BEAMS",c:'襯衫',s:"M",p:1230,t:1290,q:"9 成新",w:"",u:"beams-薄荷綠-條紋寬鬆襯衫-m-1475582281",ph:["44", "47"]},
-{id:'J14',n:"經典紅心 Logo T",b:"AMI Paris",c:'上衣',s:"L",p:2440,t:2500,q:"全新",w:"含吊牌",u:"ami-paris-經典-紅心-logo-t-全新-l-1327519624",ph:["66", "49"]},
-{id:'J15',n:"Japan High Neck TOO HEAVY 厚磅水洗短 T",b:"Nautica",c:'上衣',s:"L",p:1630,q:"9.5 成新",w:"穿不到三次",u:"nautica-japan-high-neck-too-heavy-厚磅-水洗-短t-l-1367055744",ph:["84", "87"]},
-{id:'J16',n:"紅藍白格紋襯衫",b:"Polo Ralph Lauren",c:'襯衫',s:"L",p:930,t:990,q:"9 成新",w:"",u:"polo-ralph-lauren-紅藍白格紋襯衫-l-1475592795",ph:["24", "64"]},
-{id:'J20',n:"淺灰極簡風圓領寬鬆衛衣",b:"COS",c:'上衣',s:"M",p:730,t:790,q:"8 成新",w:"領口螺紋有點開始鬆掉",u:"cos-淺灰-極簡風-圓領寬鬆衛衣-m-1475583403",ph:["51", "56"]},
-{id:'J22',n:"Chino Custom Slim Fit 軍綠",b:"Lacoste",c:'褲子',s:"W34",p:1440,t:1490,q:"9 成新",w:"",u:"lacoste-chino-custom-slim-fit-w34-軍綠-1475578568",ph:["85", "89"]},
-{id:'J24',n:"自然探索系列法蘭絨格紋襯衫",b:"Roots",c:'襯衫',s:"M",p:930,t:990,q:"9.5 成新",w:"只穿不到 3 次，原價 2450",u:"roots-自然探索系列-法蘭絨格紋襯衫-m-1344817777",ph:["98", "21"]},
-{id:'J26',n:"老錢風半拉鍊上衣",b:"Urban Research",c:'上衣',s:"M",p:730,t:790,q:"9 成新",w:"穿不到三次",u:"urban-research-老錢風-半拉鍊上衣-m-1316891426",ph:["43", "76"]},
-{id:'J27',n:"12G 畦邊編織 Polo 衫",b:"BEAMS",c:'上衣',s:"M",p:930,t:990,q:"8 成新",w:"",u:"beams-12g-畦邊編織-polo衫-m-1475590228",ph:["17", "08"]},
-{id:'J28',n:"Item 亞麻萊卡短袖針織襯衫",b:"Urban Research",c:'襯衫',s:"M",p:630,t:690,q:"9 成新",w:"",u:"urban-research-item-亞麻-萊卡短袖針織襯衫-m-1421991203",ph:["46", "54"]},
-{id:'J29',n:"淺藍直條紋短袖襯衫",b:"Uniqlo C",c:'襯衫',s:"L",p:530,t:590,q:"9 成新",w:"",u:"uniqlo-c-淺藍直條紋-短袖襯衫-l-1475590558",ph:["09", "16"]},
-{id:'J33',n:"Whitman 略寬鬆版型打褶卡其褲",b:"Polo Ralph Lauren",c:'褲子',s:"W32L30",p:2430,t:2490,q:"9 成新",w:"",u:"polo-ralph-lauren-whitman-略寬鬆版型打褶卡其褲-w32l30-1475576964",ph:["67", "65"]},
-{id:'J36',n:"鋪毛布徽章 大 Logo",b:"Champion",c:'配件',s:"Free",p:150,t:160,q:"全新",w:"長 12.5 cm、寬 8.7 cm",u:"champion-鋪毛布徽章-全新-大logo-1039207654",ph:["57", "28"]},
-{id:'J37',n:"手環 海洋配色",b:"Hollister",c:'配件',s:"20.5 cm",p:230,t:290,q:"9.5 成新",w:"",u:"holister-20-5cm-手環-海洋配色-1158483098",ph:["94", "95"]}
-];
+// 商品資料在 products.json：一行一件。p 價格、t 含運價、s 尺寸、q 新舊、w 補充說明、m 平量、u Carousell 網址、ph 照片編號、sold:1 已售出；沒填的不會顯示
+let items;
+try{const r=await fetch('products.json',{cache:'no-cache'});if(!r.ok)throw new Error('products.json '+r.status);items=await r.json()}
+catch(e){document.getElementById('list').innerHTML='<p class="empty">商品暫時載入不了，請重新整理，或私訊 IG @jennings.chan.6。</p>';throw e}
 const $=i=>document.getElementById(i),nt=n=>'NT$'+n.toLocaleString('en-US');
 const price=o=>o.p?`<div class="price">${nt(o.p)}</div>`:'<div class="ask">價格請詢問</div>';
 const name=o=>(o.b?o.b+' ':'')+o.n;
